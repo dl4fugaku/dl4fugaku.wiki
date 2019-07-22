@@ -11,4 +11,6 @@ For practical use the following workflow is recommended:
 
 Note that `spack load gcc@version` does not make it use this gcc internally for installing packages. 
 
-Specify compiler explicitly with `%` or set it with `spack compiler`
+If you want to newer than system's compiler:
+1. `spack install` new compuler
+2. `spack compiler` to set new compiler or edit compilers.yml or  explicitly with `%`
