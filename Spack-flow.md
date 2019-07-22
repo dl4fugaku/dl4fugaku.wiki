@@ -14,3 +14,16 @@ Note that `spack load gcc@version` does not make it use this gcc internally for 
 If you want to newer than system's compiler:
 1. `spack install` new compuler
 2. `spack compiler` to set new compiler or edit compilers.yml or  explicitly with `%`
+
+### Useful packages intsallable with spack on ARM
+
+* gcc@7.4.0 (or other version)
+* unzip
+* hdf5 arch=$spack_arch
+* axel ar
+* git
+* cmake  (e.g. @3.14.1)
+* openblas@0.3.6
+* python (last supported seems to be @3.7.3)
+* py-setuptools
+* py-numpy
