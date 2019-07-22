@@ -1,3 +1,3 @@
 Welcome to the dl4fugaku wiki!
 
-[Using spack](spack)
+[Using spack](spack-flow)
