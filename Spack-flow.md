@@ -15,6 +15,9 @@ If you want to newer than system's compiler:
 1. `spack install` new compuler
 2. `spack compiler` to set new compiler or edit compilers.yml or  explicitly with `%`
 
+### compiling on a64fx
+spack detects architecture as `linux-rhel8-a64fx` which is not a valid target for gcc. use `arch=linux-rhel-aarch64` as a work-around
+
 ### Useful packages intsallable with spack on ARM
 
 * gcc@7.4.0 (or other version)
