@@ -12,8 +12,10 @@ For practical use the following workflow is recommended:
 Note that `spack load gcc@version` does not make it use this gcc internally for installing packages. 
 
 If you want to newer than system's compiler:
-1. `spack install` new compuler
-2. `spack compiler` to set new compiler or edit compilers.yml or  explicitly with `%`
+0. `spack compiler find` to set up a compiler / or edit compilers.yaml
+1. `spack install` new compiler
+2. goto 0 or set compuler explicitly for each install with `%`
+
 
 ### compiling on a64fx
 spack detects architecture as `linux-rhel8-a64fx` which is not a valid target for gcc. use `arch=linux-rhel-aarch64` as a work-around
