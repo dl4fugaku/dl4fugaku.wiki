@@ -17,8 +17,8 @@ If you want to newer than system's compiler:
 2. goto 0 or set compuler explicitly for each install with `%`
 
 
-### compiling on a64fx
-spack detects architecture as `linux-rhel8-a64fx` which is not a valid target for gcc. use `arch=linux-rhel-aarch64` as a work-around
+### compiling with gcc on a64fx
+(this might be salved in new spack already) spack detects architecture as `linux-rhel8-a64fx` which is not a valid target for gcc. use `arch=linux-rhel-aarch64` as a work-around
 
 ### setting up Fujitsu compiler and BLAS library
 after spack compilers find edit ~/.spack/linux/compilers.yaml:
