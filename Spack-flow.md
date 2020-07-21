@@ -20,8 +20,38 @@ If you want to newer than system's compiler:
 ### compiling on a64fx
 spack detects architecture as `linux-rhel8-a64fx` which is not a valid target for gcc. use `arch=linux-rhel-aarch64` as a work-around
 
-### Useful packages intsallable with spack on ARM
+### setting up Fujitsu compiler and BLAS library
+after spack compilers find edit ~/.spack/linux/compilers.yaml:
+```
+- compiler:
+    spec: fj@4.2.0
+    modules: [lang/tcsds-1.2.26]
+    paths:
+      cc: fcc
+      cxx: FCC
+      f77: frt
+      fc: frt
+    flags: {}
+    operating_system: rhel8
+    target: aarch64
+    environment:
+      set:
+        fcc_ENV: -Nclang
+        FCC_ENV: -Nclang
+    extra_rpaths: []
+```
+For fujitsu-mpi, edit $SPACK_ROOT/etc/spack/packages.yaml
+```
+packages:
+  all:
+    providers:
+      mpi: [fujitsu-mpi, openmpi, mpich]
+   fujitsu-mpi:
+     modules:
+       fujitsu-mpi@4.2.0%fj arch=linux-rhel8-a64fx: lang/tcsds-1.2.26
+```
 
+### Some other installable packages
 * gcc@7.4.0 (or other version)
 * unzip
 * hdf5 arch=$spack_arch
@@ -29,6 +59,6 @@ spack detects architecture as `linux-rhel8-a64fx` which is not a valid target fo
 * git
 * cmake  (e.g. @3.14.1)
 * openblas@0.3.6
-* python (last supported seems to be @3.7.3)
+* python
 * py-setuptools
 * py-numpy
