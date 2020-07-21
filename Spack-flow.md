@@ -54,11 +54,11 @@ packages:
 ### Some other installable packages
 * gcc@7.4.0 (or other version)
 * unzip
-* hdf5 arch=$spack_arch
-* axel ar
+* hdf5
+* axel
 * git
-* cmake  (e.g. @3.14.1)
-* openblas@0.3.6
+* cmake
+* openblas (though it is not as performant as SSL2)
 * python
 * py-setuptools
 * py-numpy
