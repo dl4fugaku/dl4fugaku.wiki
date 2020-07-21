@@ -9,12 +9,12 @@ For practical use the following workflow is recommended:
 3. adjust dependencies with `^` to use already installed packages if needed. For instance you have python@8.2.0 - and you install package foo which depends on python@7.4.0 - you can right foo^python@8.2.0 to reuse already installed. GOTO 2. 
 4. `spack install` 
 
-Note that `spack load gcc@version` does not make it use this gcc internally for installing packages. 
+Note that `spack load gcc@version` does not make spack use this version of gcc internally for installing packages. 
 
 If you want to newer than system's compiler:
 0. `spack compiler find` to set up a compiler / or edit compilers.yaml
 1. `spack install` new compiler
-2. goto 0 or set compuler explicitly for each install with `%`
+2. goto 0 or set compiler explicitly for each install with `%`
 
 
 ### compiling with gcc on a64fx
