@@ -28,7 +28,7 @@ script, lines similar to these :
 ```
 
 
-## Checking the layout of cores per MPI process
+# Checking the layout of cores per MPI process
 
 Try something like this:
 ```
