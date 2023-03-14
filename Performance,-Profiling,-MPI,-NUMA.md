@@ -15,16 +15,12 @@ $ LD_PRELOAD=libtcmalloc.so python # ...
 
 # Running multiple MPI processes on a single node
 
-It can happen that one wishes to run e.g. 1 MPI process per CMG, which
-means 4 MPI processes per node.  To do this one needs to specify both
-number of nodes and number of MPI processes.  As an example, to run a
-program of 8 MPI processes on 1 CMG each, which means 2 nodes with 4
-MPI processes each, one would add to the beginning of the submission
-script, lines similar to these :
+It can happen that one wishes to run e.g. 1 MPI process per CMG, which means 4 MPI processes per node.  To do this one needs to specify both
+number of nodes and number of MPI processes.  As an example, to run a program with 8 ranks, 1 MPI processes per CMG each, which means 2 nodes with 4 MPI processes each, one would add to the beginning of the submission script, lines similar to these :
 
 ```
+#PJM -L "node=1"
 #PJM --mpi "proc=4" 
-#PJM -L "node=1,rscunit=rscunit_ft01,rscgrp=int,elapse=2:00:00"
 ```
 
 
