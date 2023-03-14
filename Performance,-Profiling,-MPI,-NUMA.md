@@ -89,10 +89,6 @@ mpirun -mca plm_ple_memory_allocation_policy interleave_all app args
 ```
 
 
-# Getting IP of nodes
-Use `pjshowip`.
-
-
 # Profiling
 
 TODO: look up and write nice examples for the following:
