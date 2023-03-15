@@ -37,13 +37,13 @@ cp /share/ra000012/vatai/mpicp .
 
 Then a minimal job submission script is:
 ```
-cat << EOF >> fsub.sh
+cat << EOF > fsub.sh
 #!/usr/bin/bash
-
-mpirun -of-proc %j.%n.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local
-mpirun -of-proc %j.%n.untar tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local
+PLE_MPI_STD_EMPTYFILE="off"
+mpirun -of-proc %n.%j.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local/ # NOTE: trailing / is important!
+mpirun -of-proc %n.%j.untar tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local
 source /local/venv/bin/activate
-mpirun -of-proc %j.%n.myscript python -c "import fairscale; print(fairscale.__version__)"
+mpirun -of-proc %n.%j.myscript python -c "import fairscale; print(fairscale.__version__)"
 EOF
 ```
 Edit `fsub.sh` as necessary and launch it using:
