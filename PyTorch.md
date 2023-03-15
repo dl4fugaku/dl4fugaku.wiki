@@ -8,6 +8,28 @@ Two prebuilt `tgz` files can be found at `/share/ra000012/vatai/fjtorch/` (`/sha
 
 If additional pip packages are needed you can: untar the `tgz` file, activate the `venv`, `pip install` the required packages, re-tar `/local/venv` and `/local/opt`, and use that in the future.
 
+### Code snippets
+On a login node:
+```sh
+# only available on login node!
+cp /share/ra000012/vatai/fjtorch/local-v1.13.tgz .
+# get an interactive session
+pjsub -g ra000012 -x PJM_LLIO_GFSCACHE=/vol0004 \
+  --interact --sparam wait-time=60 -L elapse=1:00:00 \
+  --llio localtmp-size=10Gi \
+  -L node=1
+```
+
+On the compute node:
+```
+cp local-v1.13.tgz /local/
+tar -xzf /local/local-v1.13.tgz -C /local/
+source /local/venv/bin/activate
+pip install fairscale # as an example:
+tar -czf /local/local-v1.13-fairsclae-mod.tgz -C /local opt venv
+cp /local/local-v1.13-fairsclae-mod.tgz .
+```
+
 
 ### See also
 - Related branch on [Fujitsu github](https://github.com/fujitsu/pytorch/tree/r1.13_for_a64fx).
