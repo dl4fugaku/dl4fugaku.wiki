@@ -2,7 +2,7 @@
 
 ## PyTorch v1.13
 
-Two prebuilt `tgz` files can be found at `/share/ra000012/vatai/fjtorch/` (`/share/ra000012` **accessible only on the login node**): `local-v1.13.tgz` and `local-v1.13-Kfast.tgz`. The difference between the "standard" and `-Kfast` version is in the different flags used for compilation (described on the Fujitsu compile instruction page).  The `venv`s in the `tgz` files should need to be extracted to `/local` (hence the name).  This means, that jobs need to be started with `pjsub --llio localtmp-size=20Gi ...` and every MPI job needs to copy and then extract the `local-v1.13.tgz` (or `-Kfast`) file to `/local`. 
+Two prebuilt `tgz` files can be found at `/share/ra000012/vatai/fjtorch/` (`/share/ra000012` **accessible only on the login node**): `local-v1.13.tgz` and `local-v1.13-Kfast.tgz`. The difference between the "standard" and `-Kfast` version is in the different flags used for compilation (described on the Fujitsu compile [instruction page](https://github.com/fujitsu/pytorch/wiki/PyTorch-DNNL_aarch64-build-manual-for-FUJITSU-Software-Compiler-Package-(PyTorch-v1.10.1)#33-a-build-pytorch)).  The `venv`s in the `tgz` files should need to be extracted to `/local` (hence the name).  This means, that jobs need to be started with `pjsub --llio localtmp-size=20Gi ...` and every MPI job needs to copy and then extract the `local-v1.13.tgz` (or `-Kfast`) file to `/local`. 
 
 ### Installing `pip` packages
 
