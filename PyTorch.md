@@ -39,11 +39,21 @@ Then a minimal job submission script is:
 ```
 cat << EOF > fsub.sh
 #!/usr/bin/bash
+
+# Don't create empty MPI output files
 PLE_MPI_STD_EMPTYFILE="off"
-mpirun -of-proc %n.%j.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local/ # NOTE: trailing / is important!
-mpirun -of-proc %n.%j.untar tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local
+
+# Copy and untar tgz on each node (not each rank!) 
+mpirun -of-proc %n.%j.untar bash -c '[ \$PLE_RANK_ON_NODE == 0 ] && 
+  ./mpicp local-v1.13-fairsclae-mod.tgz /local/ && 
+  tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local'
+
+# Activate venv
 source /local/venv/bin/activate
+
+# Launch python script
 mpirun -of-proc %n.%j.myscript python -c "import fairscale; print(fairscale.__version__)"
+
 EOF
 ```
 Edit `fsub.sh` as necessary and launch it using:
