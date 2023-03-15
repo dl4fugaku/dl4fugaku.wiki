@@ -43,15 +43,17 @@ cat << EOF > fsub.sh
 # Don't create empty MPI output files
 PLE_MPI_STD_EMPTYFILE="off"
 
-# Copy and untar tgz on each node (not each rank!) 
+echo "Copy tgz on each node (not each rank!)" 
+mpirun -of-proc %n.%j.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local/
+
+echo "Untar tgz on each node (not each rank!)"
 mpirun -of-proc %n.%j.untar bash -c '[ \$PLE_RANK_ON_NODE == 0 ] && 
-  ./mpicp local-v1.13-fairsclae-mod.tgz /local/ && 
   tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local'
 
-# Activate venv
+echo "Activate venv"
 source /local/venv/bin/activate
 
-# Launch python script
+echo "Launch python script"
 mpirun -of-proc %n.%j.myscript python -c "import fairscale; print(fairscale.__version__)"
 
 EOF
