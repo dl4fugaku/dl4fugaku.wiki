@@ -14,7 +14,7 @@ On a login node:
 # only available on login node!
 cp /share/ra000012/vatai/fjtorch/local-v1.13.tgz .
 # get an interactive session
-pjsub -g ra000012 -x PJM_LLIO_GFSCACHE=/vol0004 \
+pjsub -g $(stat . -c %G) -x PJM_LLIO_GFSCACHE=/vol0004 \
   --interact --sparam wait-time=60 -L elapse=1:00:00 \
   --llio localtmp-size=10Gi \
   -L node=1
@@ -25,11 +25,34 @@ On the compute node:
 cp local-v1.13.tgz /local/
 tar -xzf /local/local-v1.13.tgz -C /local/
 source /local/venv/bin/activate
-pip install fairscale # as an example:
+pip install fairscale # fairscale is just an example
 tar -czf /local/local-v1.13-fairsclae-mod.tgz -C /local opt venv
 cp /local/local-v1.13-fairsclae-mod.tgz .
 ```
 
+On the login node get the `mpicp` utility which can copy files quickly using MPI to multiple nodes.
+```
+cp /share/ra000012/vatai/mpicp .
+```
+
+Then a minimal job submission script is:
+```
+cat << EOF >> fsub.sh
+#!/usr/bin/bash
+
+mpirun -of-proc %j.%n.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local
+mpirun -of-proc %j.%n.untar tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local
+source /local/venv/bin/activate
+mpirun -of-proc %j.%n.myscript python -c "import fairscale; print(fairscale.__version__)"
+EOF
+```
+Edit `fsub.sh` as necessary and launch it using:
+```
+pjsub -g $(stat . -c %G) -x PJM_LLIO_GFSCACHE=/vol0004 -L elapse=0:10:00 \
+  --llio localtmp-size=10Gi \
+  -L node=2 --mpi proc=8 \
+  fsub.sh
+```
 
 ### See also
 - Related branch on [Fujitsu github](https://github.com/fujitsu/pytorch/tree/r1.13_for_a64fx).
