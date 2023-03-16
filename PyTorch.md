@@ -47,7 +47,7 @@ echo "Launch python script"
 mpirun -of-proc %n.%j.myscript python -c "import fairscale; print(fairscale.__version__)"
 ```
 
-Edit the newly creaetd `fsub.sh` as necessary and launch it using:
+Launch `fsub.sh` using:
 ```
 pjsub -g $(stat . -c %G) -x PJM_LLIO_GFSCACHE=/vol0004 -L elapse=0:10:00 \
   --llio localtmp-size=10Gi \
