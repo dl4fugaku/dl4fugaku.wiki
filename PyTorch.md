@@ -28,7 +28,6 @@ cp /share/ra000012/vatai/mpicp .
 
 Create a minimal job submission script which uses the custom tar `local-v1.13-fairscale-mod.tgz`:
 ```
-cat << EOF > fsub.sh
 #!/usr/bin/bash
 
 # Don't create empty MPI output files
@@ -46,8 +45,6 @@ source /local/venv/bin/activate
 
 echo "Launch python script"
 mpirun -of-proc %n.%j.myscript python -c "import fairscale; print(fairscale.__version__)"
-
-EOF
 ```
 
 Edit the newly creaetd `fsub.sh` as necessary and launch it using:
