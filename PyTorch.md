@@ -38,7 +38,7 @@ echo "Copy tgz on each node (not each rank!)"
 mpirun -of-proc %n.%j.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local/
 
 echo "Untar tgz on each node (not each rank!)"
-mpirun -of-proc %n.%j.untar bash -c '[ \$PLE_RANK_ON_NODE == 0 ] && 
+mpirun -of-proc %n.%j.untar bash -c '[ $PLE_RANK_ON_NODE == 0 ] && 
   tar -xzf /local/local-v1.13-fairsclae-mod.tgz -C /local'
 
 echo "Activate venv"
