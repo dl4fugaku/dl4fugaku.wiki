@@ -33,7 +33,7 @@ Create a minimal job submission script which uses the custom tar `local-v1.13-fa
 # Don't create empty MPI output files
 PLE_MPI_STD_EMPTYFILE="off"
 
-echo "Copy tgz on each node (not each rank!)" 
+echo "Copy tgz to each node" 
 mpirun -of-proc %n.%j.copy ./mpicp local-v1.13-fairsclae-mod.tgz /local/
 
 echo "Untar tgz on each node (not each rank!)"
