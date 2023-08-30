@@ -25,3 +25,17 @@ mpiexec -n 8 python3 mpi-sample.py # for example
 ```
 [Source](https://docs.fugaku.r-ccs.riken.jp/ja/user_guides/lang_0.3/ScriptingLanguage/PythonEnvironment3.html?highlight=pmix]
 
+# Share Object (`.so) + SSL2
+​
+To compiling a Shared Object (`.so`) which uses SSL2:
+```bash
+# without '-SSL2BLAMP'
+fcc -Nclang -lfjlapackexsve -lfjomphk -lfjomp -lfj90i  -lfj90f -lfj90rt -lfjompcrt   -lfjsrcinfo  -lelf
+```
+​
+# LLVM + SSL2
+​
+When linking SSL2 with LLVM use these flags:
+```
+-fuse-ld=lld -Wl,-rpath,$(readlink -f $(dirname $(which ${MPICC}))/../lib64) -L$(readlink -f $(dirname $(which ${MPICC}))/../lib64) -Wl,-rpath=$(readlink -f $(dirname $(which clang))/../lib) -lfjlapacksve $(readlink -f $(dirname $(which ${MPICC}))/../lib64)/fjhpctag.o $(readlink -f $(dirname $(which ${MPICC}))/../lib64)/fjlang08.o $(readlink -f $(dirname $(which ${MPICC}))/../lib64)/fjomp.o -lfj90rt2 -lssl2mtsve -lfj90i -lfj90fmt_sve -lfj90f -lfjsrcinfo -lfj90rt -lfjprofcore -lfjprofomp -lm -lrt -lpthread -lelf -lz -ldl
+```
