@@ -84,3 +84,72 @@ TODO: look up and write nice examples for the following:
 - `xospastop`
 - they do counter collection, cool command `pjstat -S --history <jobID>`
 
+# Likwid
+
+At the moment of writing, Likwid is [unable to determine the correct number of Hardware Threads](https://github.com/RRZE-HPC/likwid/issues/565) due to inactive/phantom threads. So we have to make a little modification to the code:
+
+```diff
+diff --git a/src/topology_hwloc.c b/src/topology_hwloc.c
+index 1b1c65e2..bcee4751 100644
+--- a/src/topology_hwloc.c
++++ b/src/topology_hwloc.c
+@@ -352,6 +352,7 @@ hwloc_init_cpuInfo(cpu_set_t cpuSet)
+     {
+         cpuid_topology.numHWThreads = count;
+     }
++    cpuid_topology.numHWThreads = 60;
+ #endif
+     count = likwid_sysfs_list_len("/sys/devices/system/cpu/online");
+     if ((count > cpuid_topology.numHWThreads) && (!getenv("HWLOC_FSROOT")))
+```
+
+To build the project on Fugaku, we have to make the following modifications to the config file then run `make && make install` as usual. **IMPORTAN** substitute your group and user ID for `chown`.
+
+```diff
+diff --git a/config.mk b/config.mk
+index fc0a54de..9ed64900 100644
+--- a/config.mk
++++ b/config.mk
+@@ -8,15 +8,15 @@
+ # configuration options setup steps.
+ # Supported: GCC, CLANG, ICC, MIC (ICC), GCCX86 (for 32bit systems)
+ # GCCARMv8, GCCARMv7 and GCCPOWER
+-COMPILER = GCC#NO SPACE
++COMPILER = FCC#NO SPACE
+ 
+ # Path were to install likwid
+-PREFIX ?= /usr/local#NO SPACE
++PREFIX ?= /local/likwid#NO SPACE
+ 
+ # Set the default mode for MSR access.
+ # This can usually be overriden on the commandline.
+ # Valid values are: direct, accessdaemon and perf_event
+-ACCESSMODE = accessdaemon#NO SPACE
++ACCESSMODE = perf_event#NO SPACE
+ 
+ # Build Fortran90 module interface for Marker API. Adopt Fortran compiler
+ # in ./make/include_<COMPILER>.mk if necessary. Default: ifort (even for
+@@ -83,7 +83,7 @@ INSTALLED_APPDAEMON = $(INSTALLED_PREFIX)/lib/likwid-appDaemon.so#NO SPACE
+ # chown installed tools to this user/group
+ # if you change anything here, make sure that the user/group can access
+ # the MSR devices and (on Intel) the PCI devices.
+-INSTALL_CHOWN = -g root -o root#NO SPACE
++INSTALL_CHOWN = -g ra***** -o u*****#NO SPACE
+ 
+ # uncomment to optionally set external lua@5.2 or lua@5.3:
+ # default is use internally provide lua
+@@ -116,10 +116,10 @@ MAX_NUM_CLIARGS = 16384
+ 
+ # Paths to some configuration files that can be used to overwrite some
+ # array lengths defined at compilation
+-CFG_FILE_PATH = /etc/likwid.cfg
++CFG_FILE_PATH = /local/etc/likwid.cfg
+ # With the likwid-genTopoCfg it is possible to store the topology of a system
+ # in a file to avoid re-reading all topology informations again
+-TOPO_FILE_PATH = /etc/likwid_topo.cfg
++TOPO_FILE_PATH = /local/etc/likwid_topo.cfg
+ 
+ # Versioning Information
+ # The libraries are named liblikwid.<VERSION>.<RELEASE>
+```
+
