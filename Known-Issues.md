@@ -15,7 +15,7 @@ The solution is probably to modify the `PY_VERSION` in `Include/patchlevel.h` be
 # Installing and running `mpi4py`
 
 ```bash
-env MPICC=mpifcc pip install mpi4py --no-cache-dir
+env MPICC=mpifcc pip install mpi4py --no-cache-dir --no-binary
 ```
 
 And before running:
