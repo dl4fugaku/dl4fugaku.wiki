@@ -22,7 +22,7 @@ In `$HOME/.ssh/rc` (on Fugaku):
 ```
 #!/bin/bash
 if [ -S "$SSH_AUTH_SOCK" ]; then
-  ln -sf $SSH_AUTH_SOCK ~/.ssh/ssh_auth_sock
+  ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/ssh_auth_sock_$(hostname)"
 fi
 ```
 
@@ -36,7 +36,7 @@ Host login* fn01sv*
 In `$HOME/.screenrc` (on Fugaku):
 
 ```
-setenv SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock
+setenv SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock_$HOSTNAME
 ```
 
 ### Disclaimer
